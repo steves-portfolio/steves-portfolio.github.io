@@ -1,0 +1,30 @@
+{
+ "_note": "Glue Guy of the Week. Each Wednesday Claude ranks NBA players from the past Mon-Sun (2+ games, 50+ min) on backbone-study skill weights and brings Steve 5 candidates; Steve picks. Newest week last. Scorer: glue_week.py (pipeline/glue_week.py).",
+ "method": "My model ranks every NBA player with 2+ games and 50+ minutes in the week on the skills my backbone study found carry over from college to the NBA: blocks, offensive rebounds, assists, defensive rebounds, 3-point attempt rate, steals and free-throw rate, each weighted by how well it carries over. Points count for nothing. Each week I pick one from the top of the list.",
+ "weeks": [
+  {
+   "week": "Nov 24-30, 2026",
+   "name": "Joan Beringer",
+   "aid": "5279133",
+   "team": "MIN",
+   "color": "#0c2340",
+   "pos": "C",
+   "tag": "No. 17 pick, 2025 · Cedevita Olimpija (Slovenia) · age 20",
+   "take": "He took 4 shots all week and still changed games.",
+   "line": [["3", "games"], ["17.0", "min"], ["3.3", "pts"], ["5.0", "reb"], ["2.0", "blk"], ["+5.3", "+/-"]],
+   "why": [
+    "Led the NBA in blocks per 36 minutes this week (4.2) among the 218 players with 50+ minutes, just ahead of Victor Wembanyama (3.9).",
+    "4 shots in 51 minutes. Everything else was rim protection and the glass.",
+    "Minnesota went 2-1 and was +16 with him on the floor."
+   ],
+   "route": "Beringer grew up playing soccer in France and had never touched a basketball until the summer of 2021. Three years later he signed with Cedevita Olimpija in Slovenia, where he was meant for the reserve team and got promoted to the senior team before playing a game. He averaged 4.9 points and 1.4 blocks there, went 17th in the 2025 draft, and spent part of his rookie year with the G League's Iowa Wolves. Now 20, he's the backup big on one of the league's deepest frontcourts, with 30 blocks in 21 games.",
+   "also": [
+    ["Dyson Daniels", "ATL", "11 pts, 7.5 reb, 5.5 ast, 3 stl a game, 2-0"],
+    ["Grant Nelson", "BKN", "undrafted; 2.8 offensive boards a game on 2.2 points"],
+    ["Ousmane Dieng", "MIL", "8 assists a game from a 6'9\" forward, +13"],
+    ["Moussa Diabaté", "CHA", "5 offensive rebounds a game in 34 minutes"]
+   ],
+   "sources": [["NBA.com bio", "https://www.nba.com/player/1642866/bio"], ["RotoWire", "https://rotowire.com//basketball/player/joan-beringer-6576"]]
+  }
+ ]
+}

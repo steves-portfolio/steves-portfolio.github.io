@@ -139,3 +139,11 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 
 ## Nov 18, 2026: Steve's Guys headshots
 - Steve's Guys player circles now show the ESPN NBA headshot (same source as the rookie table) inside the team-color circle; if the image fails, the initials show as before. Change is in pipeline/render.py (pp() + .gc .pp .gb img CSS).
+
+## Dec 1, 2026: Glue Guy of the Week (new weekly feature, top of the page)
+- One NBA player a week (NBA games only, any player, no scorer restriction). Steve picks from 5 candidates; nothing publishes without his OK.
+- Scorer: python3 pipeline/glue_week.py <nba_pb_2027.parquet> <Mon> <Sun> <out.csv> (last Mon-Sun before the Wednesday run). Score = 65% this week + 35% season so far, both on backbone-study skill weights (blk .83, orb .82, ast .77, drb .76, 3PA rate .73, stl .66, FTr .59); points count for nothing. Eligible: 2+ games, 50+ min, 3+ skills above average.
+- Candidates: from the top ~15, pick 5 that are fun, niche and interesting (Steve's rule), with different routes into the NBA. For each: verify the route (college / G League / overseas / undrafted / two-way / trades) on the web and find the stat that makes the "why" interesting (e.g. league rank in a skill that week).
+- Ask Steve with the 5 (week line, why, route) BEFORE publishing. After he picks: write the take, 3 "why" bullets and the "How he got here" paragraph in Steve's voice (humanizer pass), append the week to pipeline/work/glue_week.json (newest last; fields: week, name, aid, team, color, pos, tag, take, line, why, route, sources), merge into data/pipeline.json ("glue"), render, check_pipeline, publish, sync the Desktop folder.
+- Page: render.py #glue section (card: headshot, line, Why he's the pick, How he got here, Past picks). Steve removed "Also in the running" and the method note on Dec 1.
+- Week 1 (Nov 24-30): Joan Beringer (MIN).

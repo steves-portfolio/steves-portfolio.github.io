@@ -147,3 +147,6 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 - Ask Steve with the 5 (week line, why, route) BEFORE publishing. After he picks: write the take, 3 "why" bullets and the "How he got here" paragraph in Steve's voice (humanizer pass), append the week to pipeline/work/glue_week.json (newest last; fields: week, name, aid, team, color, pos, tag, take, line, why, route, sources), merge into data/pipeline.json ("glue"), render, check_pipeline, publish, sync the Desktop folder.
 - Page: render.py #glue section (card: headshot, line, Why he's the pick, How he got here, Past picks). Steve removed "Also in the running" and the method note on Dec 1.
 - Week 1 (Nov 24-30): Joan Beringer (MIN).
+
+## Dec 1, 2026: refresh moved to Monday morning
+- The weekly refresh (board, rookies, Glue Guy candidates) now runs every Monday at 7:38 AM ET instead of Wednesday, so each run covers the full Monday-Sunday week that just ended. Everywhere this file says Wednesday, read Monday.

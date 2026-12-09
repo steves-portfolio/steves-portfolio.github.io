@@ -25,6 +25,24 @@
     ["Moussa Diabaté", "CHA", "5 offensive rebounds a game in 34 minutes"]
    ],
    "sources": [["NBA.com bio", "https://www.nba.com/player/1642866/bio"], ["RotoWire", "https://rotowire.com//basketball/player/joan-beringer-6576"]]
+  },
+  {
+   "week": "Nov 30-Dec 6, 2026",
+   "name": "Donovan Clingan",
+   "aid": "5105565",
+   "team": "POR",
+   "color": "#e03a3e",
+   "pos": "C",
+   "tag": "No. 7 pick, 2024 · UConn (two national titles) · age 22",
+   "take": "Nobody in the NBA grabbed more offensive rebounds this week.",
+   "line": [["3", "games"], ["31.3", "min"], ["14.0", "pts"], ["11.0", "reb"], ["5.3", "off reb"], ["2.0", "blk"]],
+   "why": [
+    "16 offensive rebounds, No. 1 among the 198 players with 2+ games and 50+ minutes this week (5.3 a game).",
+    "9 offensive boards against Utah on Dec 3, two more than the whole Jazz team, in a 118-109 Portland win.",
+    "He led the NBA in offensive rebounds last season with 347, a Blazers record, and he's back at it."
+   ],
+   "route": "Clingan grew up in Bristol, Connecticut, and stayed home for UConn. He came off the bench behind Adama Sanogo on the 2023 title team and started at center for the 2024 one. Portland took him seventh in 2024, and he made All-Rookie second team after leading all rookies in blocks. Last season he started all 77 games he played and averaged 12.1 points and 11.6 rebounds. The Blazers picked up his fourth-year option in October.",
+   "sources": [["CBS Sports (Dec 3 vs. Utah)", "https://www.cbssports.com/fantasy/basketball/news/trail-blazers-donovan-clingan-posts-double-double-thursday/"], ["Hoops Rumors (option)", "https://www.hoopsrumors.com/2026/10/blazers-pick-up-options-on-donovan-clingan-yang-hansen.html"], ["Wikipedia", "https://en.wikipedia.org/wiki/Donovan_Clingan"]]
   }
  ]
 }

@@ -125,6 +125,8 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 3. python3 pipeline/board_refresh.py pipeline/work/<newest ubb file>
    - "NEED BIO" ids: in Chrome on https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball fetch /v2/sports/basketball/leagues/mens-college-basketball/athletes/<id> for each and append id:height:dob:class:position to pipeline/work/bio27.txt (comma separated), then rerun step 3.
    - "CHECK same-name matches": confirm the school matches the board; fix in ID_FIX if not.
+3b. NBA rookie teams/status (Chrome): on https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba fetch /v2/sports/basketball/leagues/nba/athletes/<id> (+ its team $ref abbreviation) for every 2026-class pick and rewrite pipeline/work/nba_status.txt (id:team:status, comma separated, one comment line on top). This is how rookies with no NBA games still show their team (two-way deals, inactive, waived). Added Nov 12 after Steve caught Jayden Quaintance (Spurs) showing "not in NBA yet".
+3c. NBA status notes (Chrome): fetch https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries and the athlete pages for every player in the 2026 class and the 2025/2024 first rounds with 0-2 NBA games; check G League / two-way / waived news for anyone not on the injury feed. Rewrite pipeline/work/nba_status_notes.txt (id|team|note), dropping notes for players now playing normally. check_pipeline.py fails if a 0-game player has no note. Added Nov 17 after Steve asked that "no NBA games" always say why (hurt, two-way/G League, free agent, back in college).
 4. python3 pipeline/pipeline_build.py   (writes data/pipeline.json, logs official calls in data/pipeline_calls.csv once a player has 8+ games, snapshots data/history/pipeline/board_<date>.csv)
 5. python3 pipeline/render.py data/pipeline.json src/style.css docs/index.html
 6. Check (cloud container, Playwright): stage docs/index.html + pipeline/check_pipeline.py; python3 check_pipeline.py <staged index.html>. If it fails: publish nothing, notify Steve.
@@ -137,8 +139,19 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 - Once college team ratings are live (median team 5+ games), weight the award race by opponent quality.
 - Any model change = new version note here + the README in research/pipeline_backbone, and a short "what changed" line on the page.
 
+### Nov 17, 2026: NBA section now has class tabs
+- "Now in the NBA" has a 2026 / 2025 / 2024 tab switch (Steve's ask: more NBA presence, compact, nothing that clogs the page). Each tab = intro line, 6 mover cards (top 3 / bottom 3 vs. slot), and the sortable table. The two 2026 charts show only on the 2026 tab. The old "Year 2: the 2025 class" top-10 table is gone (the 2025 tab replaces it).
+- 2026 = every college pick, both rounds (unchanged). 2025 and 2024 = the whole first round (picks 1-30), including pro-route/international picks ("No college data" badge). "Vs. slot" is ranked within the rows shown (3+ games).
+- Code: pipeline/nba_classes.py (build_class), called from pipeline_build.py (adds "class2024" to pipeline.json). check_pipeline.py now requires 3 class tabs and 28+ rows for 2025/2024. Backups of the old render.py / check_pipeline.py are in pipeline/work/*_backup_2026-11-17.py.
+- Preview-only files (not for upload): preview/pipeline_preview.html.
+- Nov 17 (later): every 0-game (or nearly) player now shows WHY in the NBA tables, from pipeline/work/nba_status_notes.txt (injury, two-way/G League, waived/free agent, back in college). Egor Demin's ESPN id fixed (ID_FIX in nba_classes.py). Published the same night with data/pipeline.json = the Nov 12 board + NBA data through 2026-11-16.
+- Nov 17 (later): Egor Demin fixed (BYU 2024-25: 10.6 ppg in 33 games, model archetype Volume Shooter). NBA tables now show each player's actual LAST college season (research/pipeline_backbone/data/college_final_season.csv, built by college_final_season.py; short seasons show "in N games", e.g. Quaintance 4 games at Kentucky, Coward 6 at Washington State). The archetype still uses the blended line. Audit: every college pick in the 2026 class and 2025/2024 first rounds matched against ESPN box scores (all match); all 100 NBA lines matched against ESPN player pages (all match). check_pipeline.py now fails on any "College stats missing" row.
+
 ## Nov 18, 2026: Steve's Guys headshots
-- Steve's Guys player circles now show the ESPN NBA headshot (same source as the rookie table) inside the team-color circle; if the image fails, the initials show as before. Change is in pipeline/render.py (pp() + .gc .pp .gb img CSS).
+- Steve's Guys player circles now show the ESPN NBA headshot (same source as the rookie table) inside the team-color circle; if the image fails, the initials show as before. Change is in pipeline/render.py (pp() + .gc .pp .gb img CSS). Published to GitHub (commit 4eb2d48).
+
+## Nov 20, 2026: Steve's Guys takes + Cedric Coward
+- Brooklyn take rewritten with Steve; added a Cedric Coward card (MEM, 2025 class, aid 4903027). Layout: first card full width, the rest two per row (.sg in pipeline/render.py). Published to GitHub (commit ee6f2cf).
 
 ## Dec 1, 2026: Glue Guy of the Week (new weekly feature, top of the page)
 - One NBA player a week (NBA games only, any player, no scorer restriction). Steve picks from 5 candidates; nothing publishes without his OK.
@@ -147,6 +160,11 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 - Ask Steve with the 5 (week line, why, route) BEFORE publishing. After he picks: write the take, 3 "why" bullets and the "How he got here" paragraph in Steve's voice (humanizer pass), append the week to pipeline/work/glue_week.json (newest last; fields: week, name, aid, team, color, pos, tag, take, line, why, route, sources), merge into data/pipeline.json ("glue"), render, check_pipeline, publish, sync the Desktop folder.
 - Page: render.py #glue section (card: headshot, line, Why he's the pick, How he got here, Past picks). Steve removed "Also in the running" and the method note on Dec 1.
 - Week 1 (Nov 24-30): Joan Beringer (MIN).
+- Week 2 (Nov 30-Dec 6): Donovan Clingan (POR). Dec 7 refresh + pick published Dec 9: the Monday run couldn't publish (Claude in Chrome had no file-upload action that day), so nothing went live until Wednesday. First official calls logged Dec 7.
 
 ## Dec 1, 2026: refresh moved to Monday morning
 - The weekly refresh (board, rookies, Glue Guy candidates) now runs every Monday at 7:38 AM ET instead of Wednesday, so each run covers the full Monday-Sunday week that just ended. Everywhere this file says Wednesday, read Monday.
+
+## Dec 14, 2026: board duplicates + mid-December prior review
+- Board duplicates: Ultimate Big Board listed two misspelled one-source copies of players already on the board (ivan-kharchenov = Ivan Kharchenkov, Arizona; obinna-ezekie = Obinna Ekezie, Louisville). The old de-dupe in board_refresh.py looked for "NO TEAM SUPPLIED" in the row text, but the saved board files have no row text, so it never fired. board_refresh.py now drops a fixed list of misspelled slugs (BOARD_DUPES) and prints what it dropped. Board = 58 real players this week. Backup: pipeline/work/board_refresh_backup_2026-12-14.py.
+- Prior review (the mid-December check in "How the model evolves"): reran the archetype reads with the position prior at K = 120 / 60 / 30 / 0 minutes. Only freshmen with no prior season use it (30 on the board, median 241 college minutes, about half the 450 "solid" mark). 23 of 30 reads are the same at every K. The ones that move are coin flips (fit 0.03-0.06 between first and second archetype): Caleb Holt (Connector vs. Swiss Army Forward), Abdou Toure, Caleb Gaskins, Maximo Adams (Swiss Army Forward vs. Movement Shooter at K 60 or lower), plus Toni Bryant and Baba Oladotun only at K 0. Decision: keep K = 120. The prior is doing its job on the borderline reads and the samples are still small. Revisit once the median freshman passes 450 minutes (about mid-January). No model change, nothing on the page changes.

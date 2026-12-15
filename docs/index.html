@@ -490,7 +490,8 @@ drawChips(); drawCls(); drawRk();
 // Glue Guy of the Week
 (() => { const G = D.glue || {}, W = G.weeks || []; if (!W.length) { $('#glue').remove(); return; } const g = W[W.length-1];
   $('#ggh').textContent = g.take; $('#ggd').textContent = `${g.week}. One NBA player a week, picked by my model for the skills that hold a team together.`;
-  const past = W.slice(0,-1).reverse().map(w => `<span><b>${esc(w.name)}</b> ${esc(w.team)} · ${esc(w.week)}</span>`).join('');
+  const MO = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}, wkStart = s => { const m = /^([A-Z][a-z]{2})[a-z]*\.? (\d{1,2})/.exec(s || ''); return m && MO[m[1]] ? `${MO[m[1]]}/${+m[2]}` : s; };  // Dec 15, 2026: past picks show the week's start date only (11/24)
+  const past = W.slice(0,-1).reverse().map(w => `<span><b>${esc(w.name)}</b> ${esc(w.team)} · ${esc(wkStart(w.week))}</span>`).join('');
   $('#gg').innerHTML = `<div class="ggc"><div class="gl" style="background:${g.color}"><div class="ph"><img src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${g.aid}.png&w=350&h=254" alt="" onerror="this.remove()">${initials(g.name)}</div>
     <div class="nm">${esc(g.name)}</div><div class="tg">${esc(g.team)} · ${esc(g.pos)}<br>${esc(g.tag)}</div><div class="wk">Week of ${esc(g.week)}</div></div>
     <div class="gr"><div class="ln">${g.line.map(([v,k]) => `<span><b>${esc(v)}</b>${esc(k)}</span>`).join('')}</div>

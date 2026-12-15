@@ -8,6 +8,10 @@ Both use the backbone-study skills, each weighted by how well it carries from co
 defensive rebounds .76, 3-point attempt rate .73, steals .66, free-throw rate .59.
 Points count for nothing; turnovers and fouls cost a little; winning and +/- add a little.
 Eligible: 2+ games and 50+ minutes in the week, and above average (z > 0.5) in 3+ of the 7 skills.
+v2 (Dec 14, 2026, Steve's ask: the list was all bigs): every skill, turnovers and fouls are scored 60% against his OWN
+position group (G / F / C from ESPN) and 40% against the whole league, so a guard's assists, steals and blocks count
+against other guards and a center's rebounds against other centers. Weights unchanged; winning and +/- stay league-wide.
+Check on 4 weeks (Nov 16 - Dec 13): v1 top 15 averaged 9 centers and 2 guards; v2 gives 3-5 centers and 4-6 guards.
 Weekly rates are blended toward the player's season rate (60-minute prior) so one game can't carry it.
 """
 import sys
@@ -42,6 +46,18 @@ def z(s):
     return (s - s.mean()) / s.std()
 
 
+POS_SHARE = 0.6   # 60% vs. his position group, 40% vs. the whole league
+
+
+def zpos(s, grp):
+    """Skill z-score: 60% within his position group (G / F / C), 40% league-wide."""
+    return POS_SHARE * s.groupby(grp).transform(lambda x: (x - x.mean()) / x.std()) + (1 - POS_SHARE) * z(s)
+
+
+def group(T):
+    return T.pos.fillna('F').map(lambda p: 'C' if 'C' in p else ('G' if p.startswith('G') or p in ('PG', 'SG') else 'F'))
+
+
 def features(T, base=None):
     """Per-36 rates; if base (season totals) is given, blend toward it with a 60-minute prior."""
     F = pd.DataFrame(index=T.index)
@@ -60,7 +76,8 @@ def features(T, base=None):
 
 
 def glue(F, T):
-    return (sum(w * z(F[k]) for k, w in WT.items()) - 0.4 * z(F.tov36) - 0.2 * z(F.pf36)
+    g = group(T)
+    return (sum(w * zpos(F[k], g) for k, w in WT.items()) - 0.4 * zpos(F.tov36, g) - 0.2 * zpos(F.pf36, g)
             + 0.3 * z(T.wins / T.gp) + 0.15 * z(T.plus_minus / T.gp))
 
 
@@ -68,7 +85,7 @@ S, W = agg(d), agg(wk)
 W = W[(W.gp >= 2) & (W.minutes >= 50)].copy()
 FW = features(W, S)
 W['week_glue'] = glue(FW, W)
-W['skills_up'] = sum((z(FW[k]) > 0.5).astype(int) for k in WT)
+W['skills_up'] = sum((zpos(FW[k], group(W)) > 0.5).astype(int) for k in WT)
 
 S2 = S[S.minutes >= 150].copy()      # season pool: 150+ minutes
 S2['season_glue'] = glue(features(S2), S2)

@@ -47,7 +47,7 @@ table.bd td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)
 .ggc .gl .nm{font:700 22px var(--f-serif);margin-top:8px}.ggc .gl .tg{font:500 12.5px/1.45 var(--f-ui);opacity:.85}.ggc .gl .wk{font:700 11px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:4px}
 .ggc .gr{padding:20px 24px}.ggc .ln{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}.ggc .ln span{font:500 12px var(--f-ui);color:var(--ink3)}.ggc .ln b{display:block;font:700 22px var(--f-ui);color:var(--ink)}
 .ggc h5{font:700 11px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:14px 0 6px}.ggc ul{margin:0;padding-left:18px;font:400 14.5px/1.6 var(--f-ui);color:var(--ink2)}.ggc p{margin:0;font:400 14.5px/1.6 var(--f-ui);color:var(--ink2)}
-.ggc .al{display:flex;flex-wrap:wrap;gap:8px}.ggc .al span{background:#f1ece1;border-radius:999px;padding:5px 11px;font:500 12.5px var(--f-ui);color:var(--ink2)}.ggc .al b{color:var(--ink)}.ggc .mt{font:400 12.5px/1.5 var(--f-ui);color:var(--ink3);margin-top:14px}
+.ggc .al{display:flex;flex-wrap:wrap;gap:8px}.ggc .al span{background:#f1ece1;border-radius:999px;padding:5px 11px;font:500 12.5px var(--f-ui);color:var(--ink2);display:inline-flex;align-items:center;gap:6px}.ggc .al span img{width:18px;height:18px;object-fit:contain}.ggc .gl .lg{flex:1;display:flex;align-items:center;justify-content:center;margin-top:10px}.ggc .gl .lg img{width:96px;height:96px;object-fit:contain}.ggc .al b{color:var(--ink)}.ggc .mt{font:400 12.5px/1.5 var(--f-ui);color:var(--ink3);margin-top:14px}
 .ctab .chip{font-size:13.5px;padding:7px 14px}
 .hero h1{font:700 clamp(30px,4.2vw,44px)/1.15 var(--f-serif);margin:6px 0 10px;max-width:900px}.hero .take{font:600 19px/1.45 var(--f-serif);color:var(--ink2);max-width:820px;margin:0}
 """
@@ -210,9 +210,11 @@ drawChips(); drawCls(); drawRk();
 (() => { const G = D.glue || {}, W = G.weeks || []; if (!W.length) { $('#glue').remove(); return; } const g = W[W.length-1];
   $('#ggh').textContent = g.take; $('#ggd').textContent = `${g.week}. One NBA player a week, picked by my model for the skills that hold a team together.`;
   const MO = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12}, wkStart = s => { const m = /^([A-Z][a-z]{2})[a-z]*\.? (\d{1,2})/.exec(s || ''); return m && MO[m[1]] ? `${MO[m[1]]}/${+m[2]}` : s; };  // Dec 15, 2026: past picks show the week's start date only (11/24)
-  const past = W.slice(0,-1).reverse().map(w => `<span><b>${esc(w.name)}</b> ${esc(w.team)} · ${esc(wkStart(w.week))}</span>`).join('');
+  const logo = (t, v, sz) => `<img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/${v}/${esc(String(t).toLowerCase())}.png&w=${sz*2}&h=${sz*2}" alt="${esc(t)}" title="${esc(t)}" onerror="this.replaceWith(this.alt)">`;  // Dec 15, 2026: team logos on the Glue Guy card
+  const wkYear = s => (/(\d{4})\s*$/.exec(s || '') || [])[1];
+  const past = W.slice(0,-1).reverse().map(w => `<span><b>${esc(w.name)}</b> ${logo(w.team, '500', 18)} · ${esc(wkStart(w.week))}</span>`).join('');
   $('#gg').innerHTML = `<div class="ggc"><div class="gl" style="background:${g.color}"><div class="ph"><img src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${g.aid}.png&w=350&h=254" alt="" onerror="this.remove()">${initials(g.name)}</div>
-    <div class="nm">${esc(g.name)}</div><div class="tg">${esc(g.team)} · ${esc(g.pos)}<br>${esc(g.tag)}</div><div class="wk">Week of ${esc(g.week)}</div></div>
+    <div class="nm">${esc(g.name)}</div><div class="tg">${esc(g.team)} · ${esc(g.pos)}<br>${esc(g.tag)}</div><div class="wk">Week of ${esc(wkStart(g.week))}${wkYear(g.week) ? ', ' + wkYear(g.week) : ''}</div><div class="lg">${logo(g.team, '500-dark', 96)}</div></div>
     <div class="gr"><div class="ln">${g.line.map(([v,k]) => `<span><b>${esc(v)}</b>${esc(k)}</span>`).join('')}</div>
     <h5>Why he's the pick</h5><ul>${g.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
     <h5>How he got here</h5><p>${esc(g.route)}</p>

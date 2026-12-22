@@ -176,3 +176,12 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 - Candidate rule: of the 5 sent to Steve, include at least 2 guards whenever the top 15 has them, still picked for an interesting why and different routes.
 - Built in the cloud from the GitHub copy while Steve's computer was offline, then synced into the Desktop folder and published Dec 15. glue_candidates_2026-12-13.csv = old v1 list (the one Steve picked from); glue_candidates_2026-12-13_v2.csv = the same week on scorer v2.
 
+- Dec 15: Past picks chips show only the week's start date (e.g. 11/24), Steve's ask, to save space. Change is wkStart() in pipeline/render.py; the full week still shows on the current pick. Backup: pipeline/work/render_backup_2026-12-15.py.
+- Dec 15 (later): Glue Guy card shows the team logo under the week line (ESPN 500-dark logo, 96px, fills the empty panel space), the week line reads "Week of 12/7, 2026", and each past-pick chip shows name, team logo, start date (e.g. Donovan Clingan [POR logo] · 11/30). If a logo fails to load, the team abbreviation shows instead. Code: logo() and wkYear() in pipeline/render.py.
+
+## Dec 21, 2026: weekly refresh notes
+- Board duplicate: Ultimate Big Board added "davis-fogel" (Gonzaga, one source, pick 29) = a misspelled copy of Davis Fogle (Gonzaga, 14 sources). Added to BOARD_DUPES in board_refresh.py (backup: pipeline/work/board_refresh_backup_2026-12-21.py). Board = 57 real players.
+- Kanon Catchings (Georgia) fell off the top 60 (consensus No. 78 on UBB, 3 of 22 sources still rank him). Real move, not a scraping miss.
+- The run fired late (10:35 PM ET Monday = Tuesday in UTC). The device VM clock is UTC, so pipeline_build.py and render.py were run with TZ=America/New_York to keep "Updated" and the board snapshot on Monday's date. Do the same on any late run. (A first build had written board_2026-12-22.csv; it was moved to website source/_to_delete/.)
+- The device VM needed `pip install pyarrow` before the parquet files could be read.
+- No model change this week. No new official calls (nobody new crossed 8 games with a call).

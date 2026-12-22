@@ -1,0 +1,305 @@
+{
+ "_note": "Glue Guy candidates for Dec 14-20, 2026, sent to Steve Dec 21. Not published until he picks.",
+ "candidates": [
+  {
+   "week": "Dec 14-20, 2026",
+   "name": "Dyson Daniels",
+   "aid": "4869342",
+   "team": "ATL",
+   "color": "#C8102E",
+   "pos": "G",
+   "tag": "No. 8 pick, 2022 · G League Ignite · age 23",
+   "take": "13 steals in four games, the most in the league, and more rebounds than any other guard.",
+   "line": [
+    [
+     "4",
+     "games"
+    ],
+    [
+     "33.0",
+     "min"
+    ],
+    [
+     "8.3",
+     "pts"
+    ],
+    [
+     "10.3",
+     "reb"
+    ],
+    [
+     "8.3",
+     "ast"
+    ],
+    [
+     "3.3",
+     "stl"
+    ]
+   ],
+   "why": [
+    "13 steals, No. 1 among the 246 players with 2+ games and 50+ minutes this week. Cooper Flagg was next with 10.",
+    "41 rebounds, the most by any guard and No. 5 overall, plus 33 assists (No. 4).",
+    "Wednesday in Denver he had 12 points, 11 rebounds, 8 assists, 5 steals and no turnovers as Atlanta came back from 19 down to win."
+   ],
+   "route": "Daniels grew up in Bendigo, Victoria, and went through the NBA Global Academy in Canberra. He skipped college for the G League Ignite (12.0 points, 7.1 rebounds, 5.1 assists, 2.0 steals in 26 games), and New Orleans took him eighth in 2022. He came off the bench for most of two seasons there, and in July 2024 the Pelicans sent him to Atlanta in the Dejounte Murray trade. His first Hawks season he led the league with 229 steals, the most since Gary Payton in 1995-96, won Most Improved Player and made the All-Defensive First Team. Atlanta gave him a four-year, $100 million extension in October 2025. He leads the league in steals again this year, and with Jalen Johnson out he has become the Hawks' main rebounder and playmaker too.",
+   "sources": [
+    [
+     "ESPN game log",
+     "https://www.espn.com/nba/player/gamelog/_/id/4869342"
+    ],
+    [
+     "basketball.com.au (Dec 18 recap)",
+     "https://www.basketball.com.au/news/aussies-in-nba-results-december-18-2026-dyson-daniels"
+    ],
+    [
+     "NBA.com (2025 extension)",
+     "https://www.nba.com/news/hawks-guard-dyson-daniels-agrees-to-four-year-100m-extension"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Dyson_Daniels"
+    ]
+   ]
+  },
+  {
+   "week": "Dec 14-20, 2026",
+   "name": "Collin Murray-Boyles",
+   "aid": "5093267",
+   "team": "TOR",
+   "color": "#CE1141",
+   "pos": "F",
+   "tag": "No. 9 pick, 2025 · South Carolina · age 21",
+   "take": "Back from a shin injury, he had 16 steals plus blocks in two games and Toronto won both.",
+   "line": [
+    [
+     "2",
+     "games"
+    ],
+    [
+     "29.5",
+     "min"
+    ],
+    [
+     "18.5",
+     "pts"
+    ],
+    [
+     "7.5",
+     "reb"
+    ],
+    [
+     "6.0",
+     "ast"
+    ],
+    [
+     "8.0",
+     "stl+blk"
+    ]
+   ],
+   "why": [
+    "8 steals and 8 blocks in two games. His 8.0 steals plus blocks a game is No. 1 of 246 players this week; Victor Wembanyama was next at 5.0.",
+    "Canadian Press says it's the most steals plus blocks by a Raptor over two games since Hakeem Olajuwon had 18 in November 2001.",
+    "Sunday against Houston he started at center and had 20 points, 8 rebounds, 6 assists, 5 blocks and 3 steals in a 108-106 win. He took the Kevin Durant matchup late, and Durant didn't score in the fourth."
+   ],
+   "route": "Murray-Boyles is from Columbia, South Carolina. He played at A.C. Flora, finished high school at Wasatch Academy in Utah, then came home to play for South Carolina. He had mono before his freshman year and still averaged 10.4 points. As a sophomore he put up 16.8 points and 8.3 rebounds, led the SEC in field-goal percentage (.586) and made the AP's All-SEC second team. Toronto took him ninth in 2025. He made the All-Rookie Second Team (8.5 points on .579 shooting), then averaged 14.4 points off the bench in a seven-game first-round loss to Cleveland. This year he backs up Scottie Barnes and Jakob Poeltl at the four and the five, and with both hurt he's been starting. A shin bruise cost him three games right before this week.",
+   "sources": [
+    [
+     "ESPN game log",
+     "https://www.espn.com/nba/player/gamelog/_/id/5093267"
+    ],
+    [
+     "TSN / Canadian Press (Dec 20)",
+     "https://www.tsn.ca/nba/article/murray-boyles-stepping-up-for-raptors-with-barnes-leonard-poeltl-all-out/"
+    ],
+    [
+     "South Carolina athletics (All-Rookie)",
+     "https://gamecocksonline.com/news/2026/05/21/murray-boyles-selected-to-nba-all-rookie-second-team/"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Collin_Murray-Boyles"
+    ]
+   ]
+  },
+  {
+   "week": "Dec 14-20, 2026",
+   "name": "Jordan Goodwin",
+   "aid": "4278402",
+   "team": "PHX",
+   "color": "#1D1160",
+   "pos": "G",
+   "tag": "Undrafted, 2021 · Saint Louis · age 28",
+   "take": "Phoenix went 4-0 and was +43 with him on the floor, all of it off the bench.",
+   "line": [
+    [
+     "4",
+     "games"
+    ],
+    [
+     "22.8",
+     "min"
+    ],
+    [
+     "6.0",
+     "pts"
+    ],
+    [
+     "4.0",
+     "reb"
+    ],
+    [
+     "3.3",
+     "ast"
+    ],
+    [
+     "+10.8",
+     "+/-"
+    ]
+   ],
+   "why": [
+    "+43 in 91 minutes, No. 7 of 246 players this week.",
+    "Wednesday in Detroit: 8 rebounds and 7 assists in 30 minutes, 2-of-3 shooting, +22.",
+    "Sunday in Memphis he hit four threes in the second quarter after the Suns fell behind 38-26, and the last one tied it at 44. He left late with a right leg injury, so keep an eye on that."
+   ],
+   "route": "Goodwin spent four years at Saint Louis as a guard who rebounded like a forward: 8.8 a game for his career, 15 double-doubles in 2019-20 (most among Division I guards) and the school's career steals record. Nobody drafted him in 2021. Washington signed him to a camp deal and cut him, and he worked his way up from the G League's Capital City Go-Go to a 10-day, a two-way and finally a standard contract. Then the moves started: to Phoenix in the 2023 Bradley Beal trade, to Brooklyn and waived in February 2024, a two-way with Memphis, a two-way with the Lakers, waived in July 2025. Phoenix claimed him four days later and he won the last roster spot. Last season he played 70 games, ranked third in the league in steal rate and had 19 points, 9 rebounds and 6 steals in the Play-In win over Golden State. In June, ESPN reported he'd re-sign for three years and $19 million.",
+   "sources": [
+    [
+     "ESPN game log",
+     "https://www.espn.com/nba/player/gamelog/_/id/4278402"
+    ],
+    [
+     "Arizona Sports (Dec 20 at Memphis)",
+     "https://arizonasports.com/nba/phoenix-suns/jordan-goodwin-grizzlies-right-leg"
+    ],
+    [
+     "Arizona Sports (2026 re-signing)",
+     "https://arizonasports.com/nba/phoenix-suns/jordan-goodwin-re-signs-2026"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Jordan_Goodwin"
+    ]
+   ]
+  },
+  {
+   "week": "Dec 14-20, 2026",
+   "name": "Craig Porter Jr.",
+   "aid": "4701233",
+   "team": "CLE",
+   "color": "#860038",
+   "pos": "G",
+   "tag": "Undrafted, 2023 · Wichita State · age 26",
+   "take": "He was barely playing two weeks ago. Sunday he swung a win over Utah with 8 assists and a +20.",
+   "line": [
+    [
+     "3",
+     "games"
+    ],
+    [
+     "19.0",
+     "min"
+    ],
+    [
+     "6.3",
+     "pts"
+    ],
+    [
+     "4.0",
+     "reb"
+    ],
+    [
+     "4.3",
+     "ast"
+    ],
+    [
+     "1.7",
+     "stl"
+    ]
+   ],
+   "why": [
+    "Sunday vs. Utah: 6 points, 7 rebounds, a season-high 8 assists, 2 steals and a block in 26 minutes off the bench. Cleveland was +20 with him in a four-point win, its first home win in a month.",
+    "Wednesday at Orlando: 11 points on 4-of-4 shooting, 2 steals and a block in 17 minutes.",
+    "Donovan Mitchell after the Utah game: \"his energy changed the entire fourth, the entire second half.\""
+   ],
+   "route": "Porter is from Terre Haute, Indiana. He started at Vincennes, a junior college, and won the 2019 NJCAA title there. He moved on to Wichita State, nearly left through the transfer portal in 2021, and as a senior averaged 13.5 points, 6.2 rebounds, 4.9 assists, 1.5 steals and 1.5 blocks. He was the first player in Wichita State history to lead the team in rebounds, assists, steals and blocks in the same season. He went undrafted in 2023 and signed a two-way with Cleveland, which turned it into a four-year standard deal in February 2024. In November 2025 he had 19 points, 9 assists, 4 blocks and 3 steals off the bench at Miami. This season he's been fighting for backup point guard minutes and missed time with an illness early in December.",
+   "sources": [
+    [
+     "ESPN game log",
+     "https://www.espn.com/nba/player/gamelog/_/id/4701233"
+    ],
+    [
+     "Fear The Sword (Dec 20 vs. Utah)",
+     "https://www.fearthesword.com/cavs-analysis/55691/player-grades-cavs-vs-jazz-craig-porter-steps-up"
+    ],
+    [
+     "NBA.com (standard contract, 2024)",
+     "https://www.nba.com/news/report-cavaliers-craig-porter-jr-full-contract"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Craig_Porter_Jr."
+    ]
+   ]
+  },
+  {
+   "week": "Dec 14-20, 2026",
+   "name": "Jalen Slawson",
+   "aid": "4398207",
+   "team": "IND",
+   "color": "#002D62",
+   "pos": "F",
+   "tag": "No. 54 pick, 2023 · Furman · age 27",
+   "take": "A two-way guy out of Furman, and Indiana was +21 with him in a week its guards kept getting hurt.",
+   "line": [
+    [
+     "3",
+     "games"
+    ],
+    [
+     "20.3",
+     "min"
+    ],
+    [
+     "4.3",
+     "pts"
+    ],
+    [
+     "6.0",
+     "reb"
+    ],
+    [
+     "3.0",
+     "ast"
+    ],
+    [
+     "+7.0",
+     "+/-"
+    ]
+   ],
+   "why": [
+    "+21 in 61 minutes over three games, with 18 rebounds and 5-of-9 shooting.",
+    "Thursday vs. Portland he started the second half in place of the injured Tyrese Haliburton: 8 points, 9 rebounds, 4 assists, 2 steals, a block and no turnovers in 27 minutes.",
+    "Sunday at the Clippers he started with four Pacers guards out. He didn't take a shot and Indiana was still +7 in his 13 minutes of a 132-124 win."
+   ],
+   "route": "Slawson played high school ball at Pinewood Prep in Summerville, South Carolina, then stayed five years at Furman. He won Southern Conference Defensive Player of the Year in 2022 and Player of the Year in 2023, and had 19 points and 10 rebounds when Furman upset Virginia 68-67 in its first NCAA Tournament in 43 years. Sacramento took him 54th, Furman's first draftee since 1984. He played 12 NBA games on a two-way that year. Orlando cut him in camp the next fall and he spent the season with Osceola in the G League. Indiana cut him in camp in 2025, and he made the G League All-Defensive Team with the Noblesville Boom. The Pacers gave him a two-way in late February 2026 and he averaged 7.3 points the rest of the way. He's back on another two-way this season and shooting 40.7% from three.",
+   "sources": [
+    [
+     "ESPN game log",
+     "https://www.espn.com/nba/player/gamelog/_/id/4398207"
+    ],
+    [
+     "Noblesville Boom (Pacers two-way)",
+     "https://noblesville.gleague.nba.com/news/jalen-slawson-signs-two-way-contract-with-indiana-pacers"
+    ],
+    [
+     "Furman athletics (2023 draft)",
+     "https://furmanpaladins.com/news/2023/6/23/mens-basketball-kings-select-slawson-in-nba-draft-second-round.aspx"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Jalen_Slawson"
+    ]
+   ]
+  }
+ ]
+}

@@ -14,7 +14,7 @@ u["single"] = u.text.str.contains("NO TEAM SUPPLIED", na=False)
 u = u[~(u.single & u.duplicated(subset=None, keep=False) | (u.single & u.slug.isin(["pat-ngongba", "hugo-yigma-moukouri"])))].copy()
 # Dec 14, 2026: the saved board files have no row text, so the check above can't fire. Misspelled one-source copies of players
 # already on the board are dropped by slug (Ivan Kharchenkov / Arizona, Obinna Ekezie / Louisville appeared twice on Dec 14).
-BOARD_DUPES = {"pat-ngongba", "hugo-yigma-moukouri", "ivan-kharchenov", "obinna-ezekie"}
+BOARD_DUPES = {"pat-ngongba", "hugo-yigma-moukouri", "ivan-kharchenov", "obinna-ezekie", "davis-fogel"}
 dropped = u[u.slug.isin(BOARD_DUPES)].slug.tolist()
 if dropped: print("dropped board duplicates (misspelled copies):", ",".join(dropped))
 u = u[~u.slug.isin(BOARD_DUPES)].copy()

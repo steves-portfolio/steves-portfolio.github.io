@@ -185,3 +185,4 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 - The run fired late (10:35 PM ET Monday = Tuesday in UTC). The device VM clock is UTC, so pipeline_build.py and render.py were run with TZ=America/New_York to keep "Updated" and the board snapshot on Monday's date. Do the same on any late run. (A first build had written board_2026-12-22.csv; it was moved to website source/_to_delete/.)
 - The device VM needed `pip install pyarrow` before the parquet files could be read.
 - No model change this week. No new official calls (nobody new crossed 8 games with a call).
+- Week 4 (Dec 14-20): Collin Murray-Boyles (TOR), Steve's pick, published Dec 21. Candidates and write-ups: pipeline/work/glue_drafts_2026-12-20.json (scorer v2 list: glue_candidates_2026-12-20.csv).

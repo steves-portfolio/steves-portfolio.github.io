@@ -186,3 +186,12 @@ The "answer" text and Unsung Hero cards are computed on the page from the data, 
 - The device VM needed `pip install pyarrow` before the parquet files could be read.
 - No model change this week. No new official calls (nobody new crossed 8 games with a call).
 - Week 4 (Dec 14-20): Collin Murray-Boyles (TOR), Steve's pick, published Dec 21. Candidates and write-ups: pipeline/work/glue_drafts_2026-12-20.json (scorer v2 list: glue_candidates_2026-12-20.csv).
+
+## Dec 28, 2026: weekly refresh notes
+- Board: same 60 names as Dec 21; the three known misspelled copies dropped (57 real players). UBB now has ivan-kharchenov (the misspelled copy) at No. 6; it is still dropped by BOARD_DUPES.
+- NBA data through Sun Dec 27. Rookie teams/status (nba_status.txt) re-checked on the ESPN core API: no changes. Status notes updated (Jefferson and Bilodeau now playing for Brooklyn; Mitchell 3 appearances; Maliq Brown day-to-day, back; Knueppel ruled out Dec 28).
+- New official calls (8+ games): Amari Allen caution (Volume Shooter, cons 13 / model 21), Bryson Howard sleeper (Movement Shooter, 40 / 30), Dame Sarr sleeper (Movement Shooter, 52 / 43).
+- Archetype changes: Amari Allen Connector -> Volume Shooter; Cameron Williams Paint Anchor -> Swiss Army Forward; Caleb Gaskins and Maximo Adams Swiss Army Forward -> Movement Shooter (the coin-flip reads from the Dec 14 prior review).
+- No model change. Published Dec 28 (data, board snapshot, pipeline/work files, docs/index.html last).
+- Glue Guy week 5 (Dec 21-27): candidates Ausar Thompson, Dyson Daniels, Derrick White, Paul Reed, Walker Kessler sent to Steve. Drafts: pipeline/work/glue_drafts_2026-12-27.md; scorer list: glue_candidates_2026-12-27.csv.
+- Week 5 (Dec 21-27): Ausar Thompson (DET), Steve's pick, published Dec 28.
